@@ -9,7 +9,7 @@
 # cluster: `kubectl get crd -l platform.glueops.dev/bundle=platform-crds`. Deliberately a NEW, GlueOps-namespaced key
 # and NOT app.kubernetes.io/managed-by — no controller can select on a key that did not exist, whereas taking over
 # managed-by would change a key with an established meaning to fix something cosmetic. Deliberately carries no version
-# either: a value that changed per release would make all 85 CRDs diff on every bump and drown the "N new, M changed"
+# either: a value that changed per release would make every CRD diff on every bump and drown the "N new, M changed"
 # summary the crds step prints. Static value; one write per cluster, a no-op on every run after that.
 set -euo pipefail
 cd "$(dirname "$0")/.."
