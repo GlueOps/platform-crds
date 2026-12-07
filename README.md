@@ -99,7 +99,7 @@ captain_utils → glueops-platform
   It is a new, GlueOps-namespaced key on purpose. It is deliberately **not** `app.kubernetes.io/managed-by`: nothing
   can be selecting on a key that did not exist, whereas taking over `managed-by` would change a key with an
   established meaning (Helm checks it when adopting a resource) to fix something cosmetic. It carries no version
-  either — a value that changed per release would make all 85 CRDs diff on every bump.
+  either — a value that changed per release would make every CRD diff on every bump.
   Field-manager ownership is the other half: every bundle CRD also carries `managedFields` manager
   `glueops-platform-crds` (`kubectl get crd <name> --show-managed-fields`). Orphans = CRDs with that manager, or that
   label, that are no longer in the bundle.
@@ -113,7 +113,7 @@ captain_utils → glueops-platform
   | later drops a key it used to declare | removed cleanly, because we owned it |
   | never declares the key | **frozen: no bundle release can ever remove it** |
 
-  So what upstream happens to stamp on a CRD decides what we can converge. 54 of 85 CRDs here ship no labels at all;
+  So what upstream happens to stamp on a CRD decides what we can converge. Many CRDs here ship no labels at all;
   a cluster migrated from the old per-Application installs therefore keeps `app.kubernetes.io/managed-by: Helm` and
   `helm.sh/chart` on the CRDs whose upstream copy has no labels (measured: 8 of 83 on a real cluster — 6 KEDA, which
   is sourced from `config/crd/bases/`, plus 2 cert-manager). These are inert: nothing reads them, the set does not
