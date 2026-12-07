@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/GlueOps/platform-crds/compare/v0.1.7...v0.1.8) (2026-12-07)
+
+
+### Dependencies
+
+* update dependency glueops/system-upgrade-controller to v0.21.1-glueops.7 ([#157](https://github.com/GlueOps/platform-crds/issues/157)) ([e41e223](https://github.com/GlueOps/platform-crds/commit/e41e223555e0670b063f5e3122408552b47a0b3f))
+
 ## [0.1.7](https://github.com/GlueOps/platform-crds/compare/v0.1.6...v0.1.7) (2026-12-07)
 
 
