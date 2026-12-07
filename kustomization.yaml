@@ -54,5 +54,5 @@ resources:
   - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.23.0/charts/external-dns/crds/dnsendpoints.externaldns.k8s.io.yaml
   - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.23.0/charts/external-dns/crds/dnsrecords.externaldns.k8s.io.yaml
   # system-upgrade-controller: keep the tag in step with the platform chart's system-upgrade-controller Application
-  - https://raw.githubusercontent.com/GlueOps/system-upgrade-controller/v0.21.1-glueops.6/pkg/crds/yaml/generated/upgrade.cattle.io_plans.yaml
+  - https://raw.githubusercontent.com/GlueOps/system-upgrade-controller/v0.21.1-glueops.7/pkg/crds/yaml/generated/upgrade.cattle.io_plans.yaml
   - glueops
