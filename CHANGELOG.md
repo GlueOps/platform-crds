@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.7](https://github.com/GlueOps/platform-crds/compare/v0.1.6...v0.1.7) (2026-12-07)
+
+
+### Features
+
+* **deps:** add the system-upgrade-controller Plan CRD ([#155](https://github.com/GlueOps/platform-crds/issues/155)) ([c56dc81](https://github.com/GlueOps/platform-crds/commit/c56dc81d45d22d6bce02b8661ddb3dcf95ed2fa6))
+
 ## [0.1.6](https://github.com/GlueOps/platform-crds/compare/v0.1.5...v0.1.6) (2026-11-03)
 
 
