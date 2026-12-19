@@ -14,6 +14,7 @@ declare -A PIN_FOR_REPO=(
   [cert-manager/cert-manager]=cert-manager
   [external-secrets/external-secrets]=external-secrets
   [fluent/helm-charts]=fluent-operator
+  [GlueOps/system-upgrade-controller]=system-upgrade-controller
   [kedacore/keda]=keda
   [kubernetes/autoscaler]=vpa
   [kubernetes-sigs/external-dns]=external-dns

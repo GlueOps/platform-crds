@@ -1,43 +1,43 @@
 # platform-crds — the ONLY hand-edited manifest. Add a source = add a line; bump a version = edit the ref/URL. `hack/render.sh` regenerates crds/ and the pins in Chart.yaml.
 resources:
-  - https://github.com/argoproj/argo-cd/manifests/crds?ref=v3.4.9
+  - https://github.com/argoproj/argo-cd/manifests/crds?ref=v3.4.13
   # traefik: ONLY the 10 traefik.io CRDs (= what prod installs today); hub.traefik.io and Gateway API are excluded on purpose
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_ingressroutes.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_ingressroutetcps.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_ingressrouteudps.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_middlewares.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_middlewaretcps.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_serverstransports.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_serverstransporttcps.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_tlsoptions.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_tlsstores.yaml
-  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v41.6.0/traefik/crds/traefik.io_traefikservices.yaml
-  - https://github.com/cert-manager/cert-manager/releases/download/v1.21.2/cert-manager.crds.yaml
-  - https://raw.githubusercontent.com/external-secrets/external-secrets/v2.10.0/deploy/crds/bundle.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-alertmanagerconfigs.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-alertmanagers.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-podmonitors.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-probes.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheusagents.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheuses.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheusrules.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-scrapeconfigs.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-servicemonitors.yaml
-  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-86.1.0/charts/kube-prometheus-stack/charts/crds/crds/crd-thanosrulers.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_ingressroutes.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_ingressroutetcps.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_ingressrouteudps.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_middlewares.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_middlewaretcps.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_serverstransports.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_serverstransporttcps.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_tlsoptions.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_tlsstores.yaml
+  - https://raw.githubusercontent.com/traefik/traefik-helm-chart/v42.3.0/traefik/crds/traefik.io_traefikservices.yaml
+  - https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.crds.yaml
+  - https://raw.githubusercontent.com/external-secrets/external-secrets/v2.14.0/deploy/crds/bundle.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-alertmanagerconfigs.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-alertmanagers.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-podmonitors.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-probes.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheusagents.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheuses.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-prometheusrules.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-scrapeconfigs.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-servicemonitors.yaml
+  - https://raw.githubusercontent.com/prometheus-community/helm-charts/kube-prometheus-stack-93.1.1/charts/kube-prometheus-stack/charts/crds/crds/crd-thanosrulers.yaml
   # opentelemetry-operator: the 4 CRDs the opentelemetry-operator Helm chart installs (its templated conf/crds/). Sourced from
   # the operator repo at the tag the chart's appVersion points to, because the chart's copies are Helm templates, not YAML.
   # clusterobservabilities (alpha, feature-gated) is not shipped by the chart and is excluded in hack/verify.sh.
-  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.152.0/config/crd/bases/opentelemetry.io_instrumentations.yaml
-  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.152.0/config/crd/bases/opentelemetry.io_opampbridges.yaml
-  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.152.0/config/crd/bases/opentelemetry.io_opentelemetrycollectors.yaml
-  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.152.0/config/crd/bases/opentelemetry.io_targetallocators.yaml
+  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.165.0/config/crd/bases/opentelemetry.io_instrumentations.yaml
+  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.165.0/config/crd/bases/opentelemetry.io_opampbridges.yaml
+  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.165.0/config/crd/bases/opentelemetry.io_opentelemetrycollectors.yaml
+  - https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/v0.165.0/config/crd/bases/opentelemetry.io_targetallocators.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/eventing.keda.sh_cloudeventsources.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/eventing.keda.sh_clustercloudeventsources.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/keda.sh_clustertriggerauthentications.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/keda.sh_scaledjobs.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/keda.sh_scaledobjects.yaml
   - https://raw.githubusercontent.com/kedacore/keda/v2.20.2/config/crd/bases/keda.sh_triggerauthentications.yaml
-  - https://raw.githubusercontent.com/metacontroller/metacontroller/v4.17.2/deploy/helm/metacontroller/crds/metacontroller-crds-v1.yaml
+  - https://raw.githubusercontent.com/metacontroller/metacontroller/v4.17.6/deploy/helm/metacontroller/crds/metacontroller-crds-v1.yaml
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluent-bit-crds/crds/fluentbit.fluent.io_clusterfilters.yaml
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluent-bit-crds/crds/fluentbit.fluent.io_clusterfluentbitconfigs.yaml
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluent-bit-crds/crds/fluentbit.fluent.io_clusterinputs.yaml
@@ -58,8 +58,10 @@ resources:
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluentd-crds/crds/fluentd.fluent.io_fluentds.yaml
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluentd-crds/crds/fluentd.fluent.io_inputs.yaml
   - https://raw.githubusercontent.com/fluent/helm-charts/fluent-operator-2.7.0/charts/fluent-operator/charts/fluentd-crds/crds/fluentd.fluent.io_outputs.yaml
-  - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.22.0/charts/external-dns/crds/dnsendpoints.externaldns.k8s.io.yaml
-  - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.22.0/charts/external-dns/crds/dnsrecords.externaldns.k8s.io.yaml
+  - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.23.0/charts/external-dns/crds/dnsendpoints.externaldns.k8s.io.yaml
+  - https://raw.githubusercontent.com/kubernetes-sigs/external-dns/external-dns-helm-chart-1.23.0/charts/external-dns/crds/dnsrecords.externaldns.k8s.io.yaml
+  # system-upgrade-controller: keep the tag in step with the platform chart's system-upgrade-controller Application
+  - https://raw.githubusercontent.com/GlueOps/system-upgrade-controller/v0.21.1-glueops.7/pkg/crds/yaml/generated/upgrade.cattle.io_plans.yaml
   - glueops
 
 patches:
