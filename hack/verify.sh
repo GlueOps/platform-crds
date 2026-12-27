@@ -86,8 +86,7 @@ if ! grep -qE '^BUNDLE_LABEL_KEY=platform\.glueops\.dev/bundle([[:space:]]|$)' h
   || ! grep -qE '^BUNDLE_LABEL_VALUE=platform-crds([[:space:]]|$)' hack/render.sh; then
   fail "hack/render.sh no longer stamps platform.glueops.dev/bundle=platform-crds; the check above and the README selector assume it"
 fi
-# 5d. every CRD tells Argo CD never to prune or cascade-delete it. An Application that tracked a CRD before the bundle
-#     took it over would otherwise garbage-collect every object of that kind the moment the CRD left its desired state.
+# 5d. every CRD tells Argo CD never to prune it, which would delete every object of that kind.
 for d in $(crd_dirs); do for f in "$d"/*.yaml; do
   [ "$(yq -N '.metadata.annotations["argocd.argoproj.io/sync-options"] // ""' "$f")" = "Prune=false,Delete=false" ] || fail "$f is missing annotation argocd.argoproj.io/sync-options=Prune=false,Delete=false — run hack/render.sh"
 done; done
