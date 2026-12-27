@@ -38,7 +38,7 @@ kubectl get crd opentelemetrycollectors.opentelemetry.io -o jsonpath='{.spec.con
   never hit a dead Service:
   `kubectl patch crd opentelemetrycollectors.opentelemetry.io --type=merge -p '{"spec":{"conversion":{"strategy":"None","webhook":null}}}'`
   (strategy `None` is rejected while the webhook stanza is still present, hence the explicit `null`).
-- `storedVersions` containing `v1alpha1`: objects were stored at the old version (operator < 0.98). Run the
+- `storedVersions` containing `v1alpha1`: objects were stored at the old version (operator < 0.99). Run the
   storage-version recipe above for `opentelemetrycollectors.opentelemetry.io` **while the operator and its webhook
   Service are still running**, then clear the webhook as above. With the webhook already dead, every read of the type
   fails and `kubectl delete crd` hangs on the instance finalizer.

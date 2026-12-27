@@ -34,6 +34,7 @@ render() {   # $1 = kustomize dir, $2 = output crds dir
     rm -rf "$tmp"; echo "render.sh: rendering $1 failed; $2 left untouched" >&2; return 1
   fi
   for f in "$tmp"/*.yaml; do head -1 "$f" | grep -q '^---$' || sed -i '1i ---' "$f"; done
+  chmod 755 "$tmp"   # mktemp makes it 0700: unreadable for the host user after a render as root in Docker
   rm -rf "$2" && mv "$tmp" "$2"
   echo "  $(ls "$2" | wc -l) CRDs -> $2"
 }

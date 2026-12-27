@@ -135,24 +135,24 @@ captain_utils → glueops-platform
 
 ## Upstream shapes the bundle had to adjust
 
-- **OpenTelemetryCollector serves only `v1beta1`.** Upstream serves `v1alpha1` *and* `v1beta1` and depends on the
-  operator's conversion webhook to translate between them. A conversion webhook cannot live in this bundle (an orphan
-  CRD with one is not inert — `hack/verify.sh` check 5), so `kustomization.yaml` patches `v1alpha1` to `served: false`.
+- **OpenTelemetryCollector serves only `v1beta1`.** Serving `v1alpha1` as well needs the operator's conversion
+  webhook, which cannot live in this bundle (an orphan CRD with one is not inert — `hack/verify.sh` check 5). Upstream
+  stopped serving it in v0.164.0; the `kustomization.yaml` patch to `served: false` stays as a guard.
   With a single served version no conversion is ever invoked, `strategy: None` is correct, and `status.storedVersions`
   stays `[v1beta1]`. Everything the platform deploys is `v1beta1` (`GlueOps/otel-resources-helm`); a `v1alpha1`
   collector is rejected by the API server instead of being silently mis-converted. `Instrumentation`, `OpAMPBridge`
   and `TargetAllocator` are single-version upstream and ship unmodified. The operator chart in
   `GlueOps/k8s-monitoring-helm` runs with `crds.create: false`; the operator image it runs (`otel.manager.image.tag`)
-  must not get ahead of this bundle's `glueops.dev/pin.opentelemetry-operator`, since a CRD older than the operator
-  that serves it rejects fields the operator writes. Like every `glueops.dev/pin.*` annotation this is informational —
+  must not get ahead of this bundle's `glueops.dev/pin.opentelemetry-operator`, since the API
+  server silently prunes fields that an older CRD does not know. Like every `glueops.dev/pin.*` annotation this is informational —
   nothing in CI compares it yet.
   On a cluster where the operator chart installed this CRD before the bundle took it over, the chart's conversion
-  webhook stanza may survive the takeover (see the note under *How it works*). It is inert while only `v1beta1` is
+  webhook stanza may survive the takeover (see the note under *Operating*). It is inert while only `v1beta1` is
   served, but a stored `v1alpha1` object would make every read of that type fail and block deleting the CRD, so audit
   and clear it — see [MIGRATIONS.md](MIGRATIONS.md).
 - The CRDs are sourced from the operator repo (`config/crd/bases/`) rather than the Helm chart's `conf/crds/`: the
   chart's copies are Go templates (they carry the webhook `caBundle`), not YAML kustomize can read.
-  `ClusterObservability` is alpha, feature-gated and not shipped by the chart, so it is excluded in `hack/verify.sh`.
+  `ClusterObservability` is alpha and feature-gated (the chart does not install it by default), so it is excluded in `hack/verify.sh`.
 
 ## Taking over CRDs an Argo CD Application used to install
 
@@ -169,12 +169,14 @@ cascade-delete them — and deleting a CRD deletes every object of that kind. Tw
   Application stops showing them as OutOfSync ("requires pruning").
 
 Run `crds` **before** upgrading the platform chart / the app-of-apps. Stripping alone is a race (the old Application's
-self-heal re-adopts an untracked CRD until its desired state changes); the annotation is what makes the outcome safe.
+self-heal re-adopts an untracked CRD until its desired state changes); the annotation is what prevents
+the prune.
 
-The operator chart's copy of `opentelemetrycollectors.opentelemetry.io` also carried a conversion webhook; the bundle
-never declares `spec.conversion`, so server-side apply leaves that stanza in place. It is inert while only one version
-is served, but clear it anyway (see `hack/verify.sh` check 5b for the exact `kubectl patch`).
+Run `crds` **again after** the upgrade. Until the old Applications are gone, their self-heal can put their own CRD copies
+back: the kube-prometheus-stack one uses `Replace=true`, which also removes the annotation. The second run restores the
+bundle's version.
 
+## Not in the bundle (by design)
 
 - Calico / Tigera operator CRDs — installed by the `calico` Helm release (EKS) or GlueKube; the operator manages them.
 - Cloud-provider CRDs (EKS VPC-CNI `vpcresources.k8s.aws`, …).
