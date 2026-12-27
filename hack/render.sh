@@ -18,8 +18,8 @@ BUNDLE_LABEL_KEY=platform.glueops.dev/bundle       # hack/verify.sh pins both of
 BUNDLE_LABEL_VALUE=platform-crds
 # Argo CD honours sync-options on the LIVE object: an Application that still tracks a CRD an earlier installer
 # rendered (pre-#347 k8s-monitoring-helm installed the kube-prometheus-stack and OpenTelemetry CRDs from Argo CD
-# Applications) can then neither prune it when the CRD leaves its desired state nor cascade-delete it through its
-# resources-finalizer — either of which would garbage-collect every object of that kind. The bundle owns this
+# Applications) can then not prune it when the CRD leaves its desired state, which would garbage-collect every object
+# of that kind. The bundle owns this
 # annotation, so it is applied once per CRD and converged on every run. hack/verify.sh pins it too.
 ARGO_SYNC_OPTIONS_KEY=argocd.argoproj.io/sync-options
 ARGO_SYNC_OPTIONS_VALUE=Prune=false,Delete=false

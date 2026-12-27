@@ -159,12 +159,12 @@ captain_utils → glueops-platform
 A cluster whose CRDs were previously rendered by an Argo CD Application (the pre-#347 `GlueOps/k8s-monitoring-helm`
 umbrella installed the kube-prometheus-stack CRDs from a git `directory` source and the OpenTelemetry CRDs from the
 operator chart) has them **tracked** by that Application (`argocd.argoproj.io/tracking-id` + instance label). When the
-Application stops declaring them Argo CD would prune them, and when it is deleted its `resources-finalizer` would
-cascade-delete them — and deleting a CRD deletes every object of that kind. Two things prevent that:
+Application stops declaring them Argo CD would prune them — and deleting a CRD deletes every object of that kind.
+(Deleting the whole Application is safe: Argo CD never cascade-deletes CRDs.) Two things prevent the prune:
 
 - every bundle CRD carries `argocd.argoproj.io/sync-options: Prune=false,Delete=false` (stamped by `hack/render.sh`,
-  owned by the bundle's field manager). Argo CD honours it on the live object, so no Application can prune or
-  cascade-delete a bundle CRD, whoever tracks it;
+  owned by the bundle's field manager). Argo CD honours it on the live object, whichever Application
+  tracks it;
 - `captain_utils → crds` strips the Argo CD tracking annotation and instance label from the CRDs it applies, so the old
   Application stops showing them as OutOfSync ("requires pruning").
 
@@ -173,8 +173,8 @@ self-heal re-adopts an untracked CRD until its desired state changes); the annot
 the prune.
 
 Run `crds` **again after** the upgrade. Until the old Applications are gone, their self-heal can put their own CRD copies
-back: the kube-prometheus-stack one uses `Replace=true`, which also removes the annotation. The second run restores the
-bundle's version.
+back: the kube-prometheus-stack one uses `Replace=true`, which also removes the annotation. That does not delete the
+CRDs, because the upgrade removes that Application as a whole. The second run restores the bundle's version.
 
 ## Not in the bundle (by design)
 
