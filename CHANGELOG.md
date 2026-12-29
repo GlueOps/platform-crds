@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.9](https://github.com/GlueOps/platform-crds/compare/v0.1.8...v0.1.9) (2026-12-29)
+
+
+### Reverts
+
+* the kube-prometheus-stack 93.1.1 and opentelemetry-operator CRDs ([#93](https://github.com/GlueOps/platform-crds/issues/93)) ([#219](https://github.com/GlueOps/platform-crds/issues/219)) ([f25e0dd](https://github.com/GlueOps/platform-crds/commit/f25e0dd3c64a7b4f3ab89158acba4c48a83fb366))
+
+
+### Miscellaneous Chores
+
+* merge the monitoring CRDs early (reverted before a release) ([3988c9d](https://github.com/GlueOps/platform-crds/commit/3988c9d60d6948f7d052de9eeb04f0db4c435030))
+
 ## [0.1.8](https://github.com/GlueOps/platform-crds/compare/v0.1.7...v0.1.8) (2026-12-07)
 
 
