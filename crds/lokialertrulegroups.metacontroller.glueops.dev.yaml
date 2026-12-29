@@ -5,8 +5,6 @@ metadata:
   name: lokialertrulegroups.metacontroller.glueops.dev
   labels:
     platform.glueops.dev/bundle: platform-crds
-  annotations:
-    argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
   group: metacontroller.glueops.dev
   names:
