@@ -127,6 +127,21 @@ captain_utils → glueops-platform
   still owned by `glueops-platform-crds` but no longer in the bundle — the "orphans" case above, reached without any
   upstream change. Remove them by hand if you want them gone, after checking for live objects.
 
+- Every bundle CRD carries `argocd.argoproj.io/sync-options: Prune=false,Delete=false` (stamped by `hack/render.sh`).
+  Deleting a CRD deletes every object of that kind, so Argo CD must never prune one, even if an Application tracks it.
+
+## OpenTelemetry CRDs
+
+- **OpenTelemetryCollector serves only `v1beta1`.** Upstream stopped serving `v1alpha1` in operator v0.164.0, so no
+  conversion webhook is needed; `hack/verify.sh` check 5b fails if a second version is ever served again. A `v1alpha1`
+  collector is rejected by the API server.
+- The operator chart in `GlueOps/k8s-monitoring-helm` runs with `crds.create: false`. The operator image it runs
+  (`otel.manager.image.tag`) must not get ahead of `glueops.dev/pin.opentelemetry-operator`: the API server silently
+  prunes fields that an older CRD does not know. Nothing in CI compares the two yet.
+- The CRDs come from the operator repo (`config/crd/bases/`) because the Helm chart's copies are templates.
+  `ClusterObservability` is alpha and feature-gated (the chart does not install it by default), so it is excluded in
+  `hack/verify.sh`.
+
 ## Not in the bundle (by design)
 
 - Calico / Tigera operator CRDs — installed by the `calico` Helm release (EKS) or GlueKube; the operator manages them.
